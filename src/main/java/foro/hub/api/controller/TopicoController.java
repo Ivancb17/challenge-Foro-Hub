@@ -31,7 +31,7 @@ public class TopicoController {
 
     @GetMapping
     public ResponseEntity<Page<DatosListadoTopico>> listar(@PageableDefault(size=10, sort={"titulo"}) Pageable paginacion){
-        var page = repository.findAll(paginacion).map(DatosListadoTopico::new);
+        var page = repository.findAllByActivoTrue(paginacion).map(DatosListadoTopico::new);
 
         return ResponseEntity.ok(page);
     }
@@ -43,5 +43,14 @@ public class TopicoController {
         topico.actualizarDatos(datos);
 
         return ResponseEntity.ok(new DatosDetalleTopico(topico));
+    }
+
+    @Transactional
+    @DeleteMapping("/{id}")
+    public ResponseEntity eliminar(@PathVariable Long id){
+        Topico topico = repository.getReferenceById(id);
+        topico.desactivarTopico();
+
+        return ResponseEntity.noContent().build();
     }
 }

@@ -23,6 +23,7 @@ public class Topico {
     private String mensaje;
     private LocalDateTime fechaCreacion = LocalDateTime.now();
     private String curso;
+    private Boolean activo = true;
 
     public Topico(DatosRegistroTopico datos){
         this.id = null;
@@ -38,5 +39,9 @@ public class Topico {
         if (datos.mensaje() != null){
             this.mensaje = datos.mensaje();
         }
+    }
+
+    public void desactivarTopico(){
+        this.activo = false;
     }
 }
