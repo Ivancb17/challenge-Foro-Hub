@@ -30,4 +30,13 @@ public class Topico {
         this.mensaje = datos.mensaje();
         this.curso = datos.nombreCurso();
     }
+
+    public void actualizarDatos(DatosActualizarTopico datos){
+        if (datos.titulo() != null){
+            this.titulo = datos.titulo();
+        }
+        if (datos.mensaje() != null){
+            this.mensaje = datos.mensaje();
+        }
+    }
 }

@@ -7,6 +7,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
 
@@ -17,6 +18,7 @@ public class TopicoController {
     @Autowired
     private TopicoRepository repository;
 
+    @Transactional
     @PostMapping
     public ResponseEntity registrarTopico(@RequestBody @Valid DatosRegistroTopico datos, UriComponentsBuilder uriComponentsBuilder){
         var topico = new Topico(datos);
@@ -32,5 +34,14 @@ public class TopicoController {
         var page = repository.findAll(paginacion).map(DatosListadoTopico::new);
 
         return ResponseEntity.ok(page);
+    }
+
+    @Transactional
+    @PutMapping
+    public ResponseEntity actualizar(@RequestBody @Valid DatosActualizarTopico datos){
+        Topico topico = repository.getReferenceById(datos.id());
+        topico.actualizarDatos(datos);
+
+        return ResponseEntity.ok(new DatosDetalleTopico(topico));
     }
 }
