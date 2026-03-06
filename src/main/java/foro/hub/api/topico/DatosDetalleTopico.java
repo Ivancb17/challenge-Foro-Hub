@@ -1,15 +1,19 @@
 package foro.hub.api.topico;
 
+import java.time.LocalDateTime;
+
 public record DatosDetalleTopico(
         Long id,
         String titulo,
-        String mesnaje,
+        String mensaje,
+        LocalDateTime fechaCreacion,
         String curso
 ) {
     public DatosDetalleTopico(Topico topico){
         this(topico.getId(),
                 topico.getTitulo(),
                 topico.getMensaje(),
+                topico.getFechaCreacion(),
                 topico.getCurso());
     }
 }
