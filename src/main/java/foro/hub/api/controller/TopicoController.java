@@ -1,6 +1,6 @@
 package foro.hub.api.controller;
 
-import foro.hub.api.topico.*;
+import foro.hub.api.domain.topico.*;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -52,28 +52,38 @@ public class TopicoController {
         return ResponseEntity.ok(new DatosDetalleTopico(topico));
     }
 
+//    @Transactional
+//    @PutMapping("/{id}")
+//    public ResponseEntity actualizar(@PathVariable Long id, @RequestBody @Valid DatosActualizarTopico datos){
+//        var optionalTopico = repository.findById(id);
+//        if (optionalTopico.isEmpty()){ // Usamos isEmpty() que es más moderno que !isPresent()
+//            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("El tópico no existe");
+//        }
+//
+//        var topico = optionalTopico.get();
+//
+//        var tituloABuscar = datos.titulo() != null ? datos.titulo() : topico.getTitulo();
+//        var mensajeABuscar = datos.mensaje() != null ? datos.mensaje() : topico.getMensaje();
+//
+//        var yaExiste = repository.existsByTituloAndMensaje(tituloABuscar, mensajeABuscar);
+//
+//        if (yaExiste) {
+//            return ResponseEntity.badRequest().body("Ya existe un tópico con el mismo título y mensaje.");
+//        }
+//
+//        topico.actualizarDatos(datos);
+//        return ResponseEntity.ok(new DatosDetalleTopico(topico));
+//    }
+
     @Transactional
     @PutMapping("/{id}")
     public ResponseEntity actualizar(@PathVariable Long id, @RequestBody @Valid DatosActualizarTopico datos){
-        var optionalTopico = repository.findById(id);
-        if (optionalTopico.isEmpty()){ // Usamos isEmpty() que es más moderno que !isPresent()
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("El tópico no existe");
-        }
-
-        var topico = optionalTopico.get();
-
-        var tituloABuscar = datos.titulo() != null ? datos.titulo() : topico.getTitulo();
-        var mensajeABuscar = datos.mensaje() != null ? datos.mensaje() : topico.getMensaje();
-
-        var yaExiste = repository.existsByTituloAndMensaje(tituloABuscar, mensajeABuscar);
-
-        if (yaExiste) {
-            return ResponseEntity.badRequest().body("Ya existe un tópico con el mismo título y mensaje.");
-        }
+        var topico = repository.getReferenceById(id); // Más eficiente que findById si solo vas a actualizar
 
         topico.actualizarDatos(datos);
         return ResponseEntity.ok(new DatosDetalleTopico(topico));
     }
+
 
     @Transactional
     @DeleteMapping("/{id}")

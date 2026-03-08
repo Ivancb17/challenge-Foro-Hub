@@ -1,4 +1,4 @@
-package foro.hub.api.topico;
+package foro.hub.api.domain.topico;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -32,11 +32,11 @@ public class Topico {
         this.curso = datos.nombreCurso();
     }
 
-    public void actualizarDatos(DatosActualizarTopico datos){
-        if (datos.titulo() != null){
+    public void actualizarDatos(DatosActualizarTopico datos) {
+        if (datos.titulo() != null) {
             this.titulo = datos.titulo();
         }
-        if (datos.mensaje() != null){
+        if (datos.mensaje() != null) {
             this.mensaje = datos.mensaje();
         }
     }

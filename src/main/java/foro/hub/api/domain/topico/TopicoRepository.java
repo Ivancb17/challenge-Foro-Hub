@@ -1,4 +1,4 @@
-package foro.hub.api.topico;
+package foro.hub.api.domain.topico;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -9,4 +9,6 @@ public interface TopicoRepository extends JpaRepository<Topico, Long> {
     Page<Topico> findAllByActivoTrue(Pageable paginacion);
 
     Boolean existsByTituloAndMensaje(String titulo, String mensaje);
+
+    boolean existsByTituloAndMensajeAndIdNot(String titulo, String mensaje, Long id);
 }
