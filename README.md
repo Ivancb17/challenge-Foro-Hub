@@ -51,9 +51,3 @@ Este proyecto es una API REST desarrollada en Java para simular el funcionamient
 *Implementar paginación en el listado de tópicos para mejorar el rendimiento.
 *Agregar un sistema de respuestas para cada tópico.
 *Implementar "Soft Delete" para mantener un historial de tópicos eliminados.
-
-Desarrollado por [Pablo Cabrera]
-
-
-https://github.com/user-attachments/assets/b4fa53e6-6e8e-4f61-81da-7e4a017943e0
-
